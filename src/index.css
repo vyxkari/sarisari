@@ -1,0 +1,234 @@
+/* ----------------------------------------------------
+   TINDAHAN HELPER - CORE PALETTE & CUSTOM BRAND STYLES
+   Colors: Light Green, Orange, White
+---------------------------------------------------- */
+
+:root {
+  /* Brand Hues & Primary HSL Colors */
+  --h-green: 136;
+  --h-orange: 28;
+
+  /* Theme Colors (Default: Light Mode as standard for sari-sari store) */
+  --bg-base: hsl(136, 30%, 96%); /* Light warm green-gray */
+  --bg-surface: hsl(0, 0%, 100%); /* Solid White */
+  --bg-surface-elevated: hsl(136, 35%, 93%); /* Very light warm green card background */
+  
+  --border-subtle: rgba(46, 125, 50, 0.08);
+  --border-medium: rgba(46, 125, 50, 0.18);
+  --border-focus: hsla(var(--h-green), 65%, 40%, 0.4);
+
+  --text-primary: hsl(136, 40%, 12%); /* Deep dark forest green text */
+  --text-secondary: hsl(136, 15%, 35%); /* Muted green-gray */
+  --text-muted: hsl(136, 10%, 55%);
+
+  /* Brand Accents */
+  --c-primary: hsl(var(--h-green), 65%, 35%); /* Leafy Forest Green */
+  --c-primary-light: hsl(var(--h-green), 55%, 92%);
+  --c-primary-glow: hsla(var(--h-green), 65%, 35%, 0.12);
+  
+  --c-accent: hsl(var(--h-orange), 95%, 48%); /* Ripe Mango Orange */
+  --c-accent-light: hsl(var(--h-orange), 95%, 93%);
+  --c-accent-glow: hsla(var(--h-orange), 95%, 48%, 0.12);
+
+  /* Status Colors */
+  --c-success: hsl(142, 69%, 29%);
+  --c-success-bg: hsl(142, 69%, 95%);
+  --c-warning: hsl(38, 92%, 40%);
+  --c-warning-bg: hsl(38, 92%, 95%);
+  --c-danger: hsl(0, 75%, 45%);
+  --c-danger-bg: hsl(0, 75%, 96%);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(46, 125, 50, 0.05);
+  --shadow-md: 0 6px 18px -3px rgba(46, 125, 50, 0.1), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 16px 36px -8px rgba(46, 125, 50, 0.18);
+
+  /* Typography & Sizing */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Quicksand', var(--font-sans);
+  
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: light;
+}
+
+/* Dark Mode Override (Philippine Midnight Forest Theme) */
+:root.dark-mode {
+  --bg-base: hsl(136, 25%, 8%); /* Deep dark charcoal-green */
+  --bg-surface: hsl(136, 20%, 12%); /* Rich forest obsidian */
+  --bg-surface-elevated: hsl(136, 20%, 16%); /* Lighter accent card background */
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.12);
+  --border-focus: hsla(var(--h-orange), 95%, 48%, 0.5);
+
+  --text-primary: hsl(0, 0%, 96%);
+  --text-secondary: hsl(136, 10%, 75%);
+  --text-muted: hsl(136, 5%, 55%);
+
+  --c-primary: hsl(var(--h-green), 65%, 45%);
+  --c-primary-light: rgba(46, 125, 50, 0.25);
+  --c-primary-glow: rgba(46, 125, 50, 0.3);
+
+  --c-accent: hsl(var(--h-orange), 95%, 53%);
+  --c-accent-light: rgba(245, 124, 0, 0.25);
+  --c-accent-glow: rgba(245, 124, 0, 0.35);
+
+  --c-success-bg: rgba(16, 185, 129, 0.15);
+  --c-warning-bg: rgba(245, 158, 11, 0.15);
+  --c-danger-bg: rgba(239, 68, 68, 0.15);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 18px -3px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 36px -8px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+/* Base resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-primary);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* Standard button styles */
+button {
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+/* Forms & inputs */
+input, select, textarea {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 0.6rem 0.85rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px var(--border-focus);
+}
+
+/* Utility layout blocks */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.status-instock {
+  background-color: var(--c-success-bg);
+  color: var(--c-success);
+}
+
+.status-lowstock {
+  background-color: var(--c-warning-bg);
+  color: var(--c-warning);
+}
+
+.status-outstock {
+  background-color: var(--c-danger-bg);
+  color: var(--c-danger);
+}
+
+/* Printable styling override for receipts */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 1.5cm;
+    font-family: monospace !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
